@@ -12,6 +12,15 @@ wheels = [
 ]
 
 [[package]]
+name = "fake-bpy-module-5-0"
+version = "20260730"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/59/3c/d72a3fc3c1655063875c90a147785a1e82f3f53cd52361cf71a6e90a213f/fake_bpy_module_5_0-20260730.tar.gz", hash = "sha256:a5f9cb490f90c79c7049f6a6d706cf2107b309fd42b5c722e13c943e2228c729", size = 843163, upload-time = "2026-07-30T04:10:36.989Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b2/6c/328d0e1eefdf617f89df37ab71b0949e737bb02ec3c47701643ee4f2332e/fake_bpy_module_5_0-20260730-py3-none-any.whl", hash = "sha256:03cb1c6947bc8172416375b94027aeb5661289148e060c944111f24c791a9f09", size = 976581, upload-time = "2026-07-30T04:10:35.727Z" },
+]
+
+[[package]]
 name = "iniconfig"
 version = "2.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -99,6 +108,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "fake-bpy-module-5-0" },
     { name = "pytest" },
 ]
 
@@ -106,4 +116,7 @@ dev = [
 requires-dist = [{ name = "numpy", specifier = ">=2.4.6" }]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=9.1.1" }]
+dev = [
+    { name = "fake-bpy-module-5-0", specifier = ">=20260730" },
+    { name = "pytest", specifier = ">=9.1.1" },
+]
