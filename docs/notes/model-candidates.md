@@ -72,3 +72,16 @@
 - "Pot Enamel 01 model by Kuutti Siitonen (https://polyhaven.com/a/pot_enamel_01), CC0."
 - "Food Lychee 01 model by Oliver Harries (https://polyhaven.com/a/food_lychee_01), CC0."
 - "Food Pomegranate 01 model by Oliver Harries (https://polyhaven.com/a/food_pomegranate_01), CC0."
+
+## 採用結果（T12・2026-12-12）
+
+**主データ（`synthetic_cup`）は Ceramic Pot を採用した。** 作業の詳細と詰まった点は [T12-prepare-blend.md](T12-prepare-blend.md)。
+
+| 項目 | 内容 |
+|---|---|
+| ダウンロード | Poly Haven・`.blend` 形式・1K |
+| 置き場所 | `data/synthetic_cup/cup.blend`（＋ `textures/`。コミットしない） |
+| 寸法（Dimensions） | X 0.1764 m・Y 0.1349 m・**Z 0.0999 m** |
+| 単位 | **m**（[conventions.md](../conventions.md#長さの単位)） |
+| 加工した点 | 元のスケール 0.1 を確定したうえで 2.688 倍し、高さを 0.1 m にした。**蓋は本体と一体のまま**。原点は元から底の中心だったので動かしていない |
+| メッシュ | 3,592 tris（三角形面）。Non Manifold 0件 |

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T12：元モデル（Ceramic Pot）を cup.blend に整えた記録 2026/12/12</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <nav class="crumbs"><a href="../../index.html">ドキュメント</a><span class="sep">/</span><span>notes/</span></nav>
+    <span class="src">docs/notes/T12-prepare-blend.md</span>
+  </div>
+</header>
+<div class="layout">
+  <details class="toc"><summary class="toc-title">目次</summary><ul><li class="lv2"><a href="#決まったこと">決まったこと</a></li><li class="lv2"><a href="#できあがったもの">できあがったもの</a></li><li class="lv2"><a href="#やったこと">やったこと</a></li><li class="lv2"><a href="#詰まった点">詰まった点</a></li><li class="lv2"><a href="#学んだこと">学んだこと</a></li><li class="lv2"><a href="#関連ファイル">関連ファイル</a></li></ul></details>
+  <main class="page">
+<h1 id="t12元モデルceramic-potを-cupblend-に整えた記録-2026-12-12">T12：元モデル（Ceramic Pot）を <code>cup.blend</code> に整えた記録 2026/12/12<a class="hash" href="#t12元モデルceramic-potを-cupblend-に整えた記録-2026-12-12" aria-label="このセクションへのリンク">#</a></h1>
+<p><a href="../tasks/T12-prepare-blend.html">T12（元モデルを <code>.blend</code> に整え、長さの単位を決める）</a> の作業記録。
+<strong>結論：<code>data/synthetic_cup/cup.blend</code> を作成し、<code>inspect_blend.py</code> で期待どおりの値を確認した。長さの単位はメートルに確定した。</strong></p>
+<h2 id="決まったこと">決まったこと<a class="hash" href="#決まったこと" aria-label="このセクションへのリンク">#</a></h2>
+<div class="table-wrap"><table class="md"><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>長さの単位</td><td><strong>メートル</strong>（2人で確定。<a href="../conventions.html#長さの単位">conventions.md</a> に追記）</td></tr><tr><td><code>cup.blend</code> の受け渡し</td><td><strong><code>data/synthetic_cup/</code> を丸ごと zip にして Discord で送る</strong>（リポジトリには入れない。<code>data/</code> は <code>.gitignore</code> 済み）</td></tr></tbody></table></div>
+<blockquote><p><strong>zip には <code>cup.blend</code> と <code>textures/</code> を必ず一緒に入れる。</strong> <code>.blend</code> だけ送ると、テクスチャの相対パスが切れて模様の無い絵になる（下の「詰まった点」3）。</p></blockquote>
+<h2 id="できあがったもの">できあがったもの<a class="hash" href="#できあがったもの" aria-label="このセクションへのリンク">#</a></h2>
+<div class="table-wrap"><table class="md"><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr><td>ファイル</td><td><code>data/synthetic_cup/cup.blend</code>（テクスチャは同じ階層の <code>textures/</code>）</td></tr><tr><td>元モデル</td><td>Ceramic Pot（Poly Haven・CC0）、<code>.blend</code> 形式・1K</td></tr><tr><td>オブジェクト</td><td><code>ceramic_pot</code>（MESH）1つ。蓋と本体は1つのメッシュのまま</td></tr><tr><td>位置・回転・スケール</td><td><code>(0, 0, 0)</code>・<code>0°</code>・<code>(1, 1, 1)</code>（すべて確定済み）</td></tr><tr><td>寸法</td><td>X 0.1764 m・Y 0.1349 m・<strong>Z 0.0999 m</strong></td></tr><tr><td>底面</td><td>底の中心の頂点が <code>(0, 0, 0)</code>＝底面が Z=0、中心が XY の原点</td></tr><tr><td>メッシュ</td><td>頂点 1,794・辺 3,686・面 1,890。<strong>Non Manifold 0件</strong>（閉じたメッシュ）</td></tr><tr><td>Pass Index</td><td>0 のまま（アルファ方式なので使わない → <a href="../decisions.html#d-43">D-43</a>）</td></tr></tbody></table></div>
+<p><code>tools/inspect_blend.py</code> の出力：</p>
+<pre><code>ceramic_pot MESH loc= (0.0, 0.0, 0.0) scale= (1.0, 1.0, 1.0) dim= (0.1764, 0.1349, 0.0999) pass_index= 0
+image ceramic_pot_diff.png found=True //textures\ceramic_pot_diff_1k.jpg
+image ceramic_pot_metal.png found=True //textures\ceramic_pot_metal_1k.exr
+image ceramic_pot_nor_gl.png found=True //textures\ceramic_pot_nor_gl_1k.exr
+image ceramic_pot_rough.png found=True //textures\ceramic_pot_rough_1k.exr</code></pre>
+<blockquote><p>手順書のスクリプトに、<strong>テクスチャが見つかるか（<code>found=</code>）を出す数行を足した。</strong> 詰まった点3を検出するため。</p></blockquote>
+<h2 id="やったこと">やったこと<a class="hash" href="#やったこと" aria-label="このセクションへのリンク">#</a></h2>
+<ol><li>Poly Haven から Ceramic Pot を <code>.blend</code>・1K でダウンロードし、<code>data/synthetic_cup/</code> に展開</li><li>編集モードで <strong>選択 → 特性で全選択 → 非多様体</strong>。統計オーバーレイで <strong>0 / 1,794</strong> を確認</li><li>オブジェクトモードで <strong><code>Ctrl+A</code> → スケール</strong>（元のスケール 0.1 を確定）→ 高さが 0.0372 m になった</li><li><strong><code>S</code> → <code>2.688</code> → <code>Enter</code></strong> で高さ 0.1 m に拡大し、もう一度 <strong><code>Ctrl+A</code> → スケール</strong></li><li>底の中心の頂点を選び、<code>N</code> パネルで座標が <code>(0, 0, 0)</code> であることを確認（元から原点が底の中心にあったので、手順書の「Origin to Geometry」は<strong>実行しなかった</strong>）</li><li><strong>名前を付けて保存</strong>で <code>data/synthetic_cup/cup.blend</code>。元のファイルは <code>data/synthetic_cup/copy/</code> に退避</li><li><code>ceramic_pot_1k.blend/textures/</code> を <code>data/synthetic_cup/textures/</code> にコピー</li><li><code>blender -b data\synthetic_cup\cup.blend -P tools\inspect_blend.py</code> で確認</li></ol>
+<h2 id="詰まった点">詰まった点<a class="hash" href="#詰まった点" aria-label="このセクションへのリンク">#</a></h2>
+<div class="table-wrap"><table class="md"><thead><tr><th>#</th><th>症状</th><th>原因</th><th>対処</th></tr></thead><tbody><tr><td>1</td><td>展開したら <code>ceramic_pot_1k.blend</code> が<strong>フォルダ</strong>になっていて、<code>.blend</code> はその中にあった</td><td>Poly Haven の zip の構成（フォルダ名に <code>.blend</code> が付いている）</td><td>作業後に「名前を付けて保存」で1つ上の <code>data/synthetic_cup/</code> に <code>cup.blend</code> として保存した</td></tr><tr><td>2</td><td>スケールを確定したら、<strong>高さが 3.7 cm</strong> になった</td><td>元モデルのオブジェクトのスケールが <code>0.1</code> だった。確定すると、メッシュの実寸がそのまま出る</td><td><code>S</code> で 0.1 ÷ 0.0372 ≈ <strong>2.688 倍</strong>して、もう一度確定。<strong>寸法 Z の欄に 0.1 を直接打つのは不可</strong>（Z だけ伸びて縦長になる）</td></tr><tr><td>3</td><td><code>inspect_blend.py</code> で、テクスチャ4枚が <strong><code>found=False</code></strong></td><td><code>.blend</code> はテクスチャを<strong>自分からの相対パス</strong>（<code>//textures\...</code>）で探す。保存場所を変えたのに、<code>textures/</code> が元のフォルダに残っていた</td><td><code>Copy-Item -Recurse data\synthetic_cup\ceramic_pot_1k.blend\textures data\synthetic_cup\textures</code> で <code>cup.blend</code> の隣にコピー</td></tr><tr><td>4</td><td>1回目の拡大のあと、スケールが <code>2.688</code> のまま残っていた</td><td><code>S</code> で拡大したあとの <code>Ctrl+A</code> を忘れた。<strong>寸法は合っているので見た目では気づけない</strong></td><td><code>Ctrl+A</code> → スケール。<strong>拡大縮小のたびに確定する</strong>。<code>inspect_blend.py</code> の <code>scale=</code> で必ず確認する</td></tr></tbody></table></div>
+<h2 id="学んだこと">学んだこと<a class="hash" href="#学んだこと" aria-label="このセクションへのリンク">#</a></h2>
+<ul><li><strong>非多様体の確認は、目で見ず数字で見る。</strong> 統計オーバーレイ（オーバーレイ ▼ → 統計）を出しておくと、<code>選択数 / 総数</code> で0件かどうかが一目で分かる</li><li><strong>頂点 − 辺 + 面 で形の検算ができる。</strong> 1,794 − 3,686 + 1,890 = −2 ＝「穴のない閉じた面に輪っかが2つ」で、取っ手2つと一致した</li><li><strong>「寸法が合っている」と「スケールが 1」は別物。</strong> <code>gt_mesh.ply</code> はメッシュの座標を書き出すので、スケールが残っていると座標がずれる</li><li><strong><code>.blend</code> を別の場所に保存し直すときは、外部ファイル（テクスチャ）がどこにあるかも一緒に考える。</strong> 「相対パスを再マップ」は <code>.blend</code> 側のパスを書き換えるだけで、テクスチャ自体は動かさない</li></ul>
+<h2 id="関連ファイル">関連ファイル<a class="hash" href="#関連ファイル" aria-label="このセクションへのリンク">#</a></h2>
+<ul><li>タスク手順書：<a href="../tasks/T12-prepare-blend.html">docs/tasks/T12-prepare-blend.md</a></li><li>確認スクリプト：tools/inspect_blend.py</li><li>モデルの候補と採用結果：<a href="model-candidates.html">docs/notes/model-candidates.md</a></li><li>長さの単位：<a href="../conventions.html#長さの単位">docs/conventions.md</a></li><li>Blender CLI の入口：<a href="blender-entry.html">docs/notes/blender-entry.md</a></li></ul>
+  </main>
+</div>
+<footer class="foot">
+  <p>このページは <code>docs/notes/T12-prepare-blend.md</code> から自動生成しています。編集は md 側で。</p>
+</footer>
+</body>
+</html>
