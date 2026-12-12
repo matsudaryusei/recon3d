@@ -2,6 +2,8 @@
 
 [← 次にやること一覧に戻る](../next.md)
 
+> **✅ 2026-12-12 完了。** 単位は**メートル**に確定。`cup.blend` は `data/synthetic_cup/` を zip にして Discord で渡す。作業記録と詰まった点は [T12 のノート](../notes/T12-prepare-blend.md)。
+
 | | |
 |---|---|
 | ジャンル | **G2 3DCG・データ生成** |
@@ -126,6 +128,9 @@ git push -u origin docs/prepare-blend
 | Dimensions が 2m など巨大 | 単位設定（Scene → Units）が違う場合がある。**Scene の Unit Scale が 1.0 か**確認 |
 | Non Manifold が出る | `Mesh → Clean Up → Fill Holes`。それでも残る場合は Ceramic Pot の別解像度を試す |
 | `-b` で開くと GUI で見た形と違う | 保存し忘れ。`Ctrl+S` して再実行 |
+| 展開したら `ceramic_pot_1k.blend` が**フォルダ**になっている | Poly Haven の zip の構成。中の `.blend` を開いて作業し、「名前を付けて保存」で `data/synthetic_cup/cup.blend` にする（[ノート](../notes/T12-prepare-blend.md)） |
+| スケールを確定したら高さが数 cm になった | 元モデルのスケールが 0.1 だった。`S` で倍率（目標 ÷ 今の高さ）を打って拡大し、**もう一度 `Ctrl+A` → Scale**。寸法 Z の欄に直接打つと Z だけ伸びる |
+| `inspect_blend.py` でテクスチャが `found=False` | `.blend` の保存場所を変えたのに `textures/` が元のフォルダに残っている。`cup.blend` と同じ階層に `textures/` をコピーする |
 
 ---
 
