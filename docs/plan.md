@@ -853,8 +853,9 @@ Python : 3.11.13 (MSC v.1929 64 bit AMD64)
 | 4 | **L4 のリアルタイムビューアは、内蔵GPU前提で控えめに見積もる**（解像度か更新頻度を落とす） | [D-08](decisions.md#d-08) |
 | 5 | **ボクセル解像度は 256³ を既定として維持する**（メモリ16GB確定。ただしチャンク分割は必須のまま） | [D-32](decisions.md#d-32) |
 | 6 | **マスクの生成方式は、候補を1枚にまとめてから W02 に2人で決める**（**Blender でマスク処理を経験したメンバーがいないため**、D-20 の「手法はBlender担当に委ねる」を改訂） | [D-35](decisions.md#d-35) |
+| 7 | **マスクはアルファ方式で作る。** EEVEE で `film_transparent = True` にしてレンダリングし、PNG のアルファを `>= 0.5` で二値化する。コンポジタは使わない（**EEVEE は Object Index パスに非対応で、ID Mask 方式が成立しなかったため**） | [D-43](decisions.md#d-43) |
 
-決定2・6は `tools/blender_render.py`（松田）、決定3・5はペアプロ#2（W12）の設計項目に含める。**ボクセル解像度の最終確定（256³ を維持できるか）は W12 に実測で行う**（§16）。
+決定2・6・7は `tools/blender_render.py`（松田）、決定3・5はペアプロ#2（W12）の設計項目に含める。**ボクセル解像度の最終確定（256³ を維持できるか）は W12 に実測で行う**（§16）。
 
 #### 好材料
 
@@ -1236,7 +1237,7 @@ Phase 1 の数値目標をここから決める。
 - [x] ~~`main` ブランチの保護設定（直push禁止、PR必須）~~ → **✅ 2026-09-07 完了**（Ruleset `protect-main`） → [T04](tasks/T04-branch-protection.md)
 - [x] ~~GitHub Projects ボードを1枚作成、ラベルを登録（ジャンル `G1`〜`G9` と `phase:*`。§8-3）~~ → **✅ 2026-09-07 完了** → [T06](tasks/T06-labels-and-board.md)
 - [x] ~~`docs/notes/` に「Blender の Scripting タブと CLI レンダリングの入口」を1本置く（§7-7）~~ → **✅ 2026-09-22 完了（PR #21・`docs/notes/blender-entry.md`）** → [T08](tasks/T08-blender-entry-note.md)
-- [x] ~~マスク生成方式の候補を1枚にまとめる~~ → **✅ 2026-09-16 完了（PR #20・`docs/notes/mask-options.md`）。方式の決定は §16 で継続**（[D-35](decisions.md#d-35)） → [T07](tasks/T07-mask-options.md)
+- [x] ~~マスク生成方式の候補を1枚にまとめる~~ → **✅ 2026-09-16 完了（PR #20・`docs/notes/mask-options.md`）。方式の決定は §16 で継続**（[D-35](decisions.md#d-35)） → [T07](tasks/T07-mask-options.md)。**2026-12-12 にアルファ方式に決定（[D-43](decisions.md#d-43)・[T11](tasks/T11-decide-mask-method.md)）**
 
 ### ③ G2：Blender 環境の確認
 
@@ -1339,10 +1340,11 @@ Phase 1 の数値目標をここから決める。
 > **2026-09-23 にリポジトリ名を `recon3d` に改名した**（→ [D-27](decisions.md#d-27)）。下表から該当行は削除した。
 >
 > **2026-09-23（[T09](tasks/T09-find-3d-model.md)）に、合成データの元モデルを決定した**（主 Ceramic Pot・副 Food Lychee 01。`docs/notes/model-candidates.md`）。下表から該当行は削除した。
+>
+> **2026-12-12（[T11](tasks/T11-decide-mask-method.md)）に、マスク画像の生成方法をアルファ方式に決定した**（→ [D-43](decisions.md#d-43)）。下表から該当行は削除した。
 
 | 項目 | 決定時期 | 備考 | 手順 |
 |---|---|---|---|
-| マスク画像の生成方法（アルファ / クリプトマット等） | W02 | View Transform は Standard 固定（§7-6）。**経験者がいないため、候補を1枚にまとめてから2人で決める**（[D-35](decisions.md#d-35)） | [T07](tasks/T07-mask-options.md) |
 | **E8（レンダリング条件 vs 復元精度）の採否** | **W04** | G2 と G8 にまたがる追加実験。**W02 の実装負荷を見てから決める**（§11・[D-31](decisions.md#d-31)） | — |
 | 数値目標の具体値 | W04 | Phase 0 の実測値待ち | — |
 | 実写機材の調達 | W03 まで | 資料3 Q14。**未所持は三脚・回転台・背景布・照明。予算は2人で相談**（§14-14） | — |

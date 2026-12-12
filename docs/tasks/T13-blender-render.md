@@ -8,7 +8,7 @@
 | 目安時間 | 10時間前後（実装が中心。**環境と出力の確認は下にすべて書いてある**） |
 | 前提 | [T11](T11-decide-mask-method.md)（マスク方式）・[T12](T12-prepare-blend.md)（`cup.blend`・長さの単位）が完了。**Blender 5.0.1（松田の端末）** |
 | 作るもの | **`tools/blender_render.py`**。出力は `data/synthetic_cup/` の `images/`・`masks/`・`cameras.json`・`gt_mesh.ply` |
-| 出どころ | [計画書 §2](../plan.md#s2)・[§4-2](../plan.md#s4-2)・[§5](../plan.md#s5)・[§7-4](../plan.md#s7-4)・[§7-6](../plan.md#s7-6)・[cameras.md](../schema/cameras.md)・[D-43（T11）](../decisions.md) |
+| 出どころ | [計画書 §2](../plan.md#s2)・[§4-2](../plan.md#s4-2)・[§5](../plan.md#s5)・[§7-4](../plan.md#s7-4)・[§7-6](../plan.md#s7-6)・[cameras.md](../schema/cameras.md)・[D-43（T11）](../decisions.md#d-43) |
 
 ---
 
@@ -202,7 +202,8 @@ git push -u origin feat/blender-render
 | `ModuleNotFoundError: recon3d` | `sys.path.insert` の行があるか。`Path(__file__)` が `-P` で相対指定されていないか（迷ったら絶対パスで渡す） |
 | `ValueError: sys.argv.index("--")` | `--` を付け忘れ（Blender の引数と自作の引数の区切り） |
 | `scene.node_tree` の `AttributeError` | Blender 5.0 の仕様変更。[mask-options.md](../notes/mask-options.md) の表 #1 を参照。`compositing_node_group` を使う |
-| マスクに中間値（灰色）が出る | `view_transform="Standard"`・`dither_intensity=0`・（ID Mask なら）Anti-Alias オフを確認 |
+| マスクに中間値（灰色）が出る | `view_transform="Standard"`・`dither_intensity=0` を確認。アルファ方式（[D-43](../decisions.md#d-43)）では**アルファそのものは輪郭に中間値が残るのが正常**。保存するマスクが二値化した後のものになっているかを見る |
+| アルファが全部 1（真っ白）になる | `film_transparent = True` と `color_mode = "RGBA"` を確認。RGB で保存するとアルファごと失われる（[T11 のノート](../notes/T11-eevee-object-index.md)） |
 | 投影した点が全部ずれる | **符号か原点の疑い。** Blender と OpenCV は Y と Z の向きが逆・画像の縦も逆（[計画書 §4-2](../plan.md#s4-2)）。**その変換は `io/coords.py` の中だけで直す**（別の場所に足さない） |
 | 20枚で時間がかかりすぎる | 解像度を下げる／サンプル数を減らす。**何秒かかったかを記録して**から決める |
 | `det(R)` の検証で落ちる | 鏡映になっている。変換を二重に掛けていないか確認 |
