@@ -7,9 +7,9 @@
 
 **W01 の持ち越し（[T01](tasks/T01-pairpro1-io.md)〜[T10](tasks/T10-read-scope.md)）はすべて完了。** いま動いているのは W02 の実装作業です（[計画書 §10 Phase 0](plan.md#s10)）。
 
-- **関口（Blender なし）**：いますぐ [T14 合成シーン生成器](tasks/T14-synthetic-scene.md) に着手できます（T11〜T13 と独立）。並行して、下の T11 の決定に参加してください。
-- **松田（Blender 端末）**：[T11](tasks/T11-decide-mask-method.md) の EEVEE 確認は完了（→ [EEVEE ノート](notes/T11-eevee-object-index.md)）。次は T11 の決定 → [T12](tasks/T12-prepare-blend.md)。
-- **いま詰まっている1点（2人で）**：[T11 マスク方式の決定（D-43）](tasks/T11-decide-mask-method.md)。**EEVEE では ID Mask が非対応**と分かったので、残る選択は **A（マスクだけ Cycles で焼く）か B（アルファ方式）か**。これは [T12](tasks/T12-prepare-blend.md) のシーン設計（被写体1つ／回転台・複数物体）と連動します（→ [EEVEE ノート](notes/T11-eevee-object-index.md)）。
+- **関口（Blender なし）**：いますぐ [T14 合成シーン生成器](tasks/T14-synthetic-scene.md) に着手できます（T11〜T13 と独立）。
+- **松田（Blender 端末）**：[T11](tasks/T11-decide-mask-method.md) は完了（**マスクはアルファ方式**に決定 → [D-43](decisions.md#d-43)）。次は [T12 元モデルを `.blend` に整える](tasks/T12-prepare-blend.md) → [T13](tasks/T13-blender-render.md)。
+- **詰まっている点はいまありません。** T11 で止まっていた T12・T13 の前提が外れました。
 
 > **完了の履歴（各タスクで何をやったか）は [§5 の「完了メモ（経緯）」](#done)に集約しました。** 以前ここにあった長い更新ログもそちらです。
 
@@ -27,7 +27,7 @@
 ```
 【松田・Blender 端末】                        【関口・Blender なし】
 
- T11 マスク方式を決める（2人・30分）
+ T11 マスク方式を決める ✅ アルファ方式（D-43）
       │
  T12 元モデルを .blend に整える／長さの単位を決める     T14 画像なしの合成シーン生成器（G7）
       │                                                   ↑ T11〜T13 と独立。いつでも着手可
@@ -40,7 +40,6 @@
 
 | # | 手順書 | ジャンル | 誰が | 実装の芯（**手順書は空けている**） | 状態 |
 |---|---|---|---|---|---|
-| T11 | [マスク方式を決める](tasks/T11-decide-mask-method.md) | G2・G3 | 2人（EEVEE 確認は松田） | 採用方式の判断 | ⬜ 未着手 |
 | T12 | [元モデルを `.blend` に整える・長さの単位を決める](tasks/T12-prepare-blend.md) | G2 | 松田 | 単位の判断 | ⬜ 未着手 |
 | T13 | [`blender_render.py`（20方向レンダリング）](tasks/T13-blender-render.md) | G2 | 松田 | カメラ配置・`R`,`t`・`fx`,`cx` の導出 | ⬜ 未着手 |
 | T14 | [`synthetic_scene.py`（画像なしの合成シーン）](tasks/T14-synthetic-scene.md) | G7 | 取れる人 | 生成器の設計・テストの期待値 | ⬜ 未着手 |
@@ -145,11 +144,15 @@ git switch -c feat/<何をするか>   # 例: feat/ci-workflow
 | [T08](tasks/T08-blender-entry-note.md) | Blenderスクリプトの入口メモ（`tools/hello_bpy.py`・`docs/notes/blender-entry.md`）を作成し、CLI実行を実機確認 | ✅ 2026-09-22（#21） |
 | [T09](tasks/T09-find-3d-model.md) | 合成データ用3Dモデルの候補（`docs/notes/model-candidates.md`。主データ3件・副データ2件、すべて CC0 か自作）。推す案は主 Ceramic Pot・副 Food Lychee 01 | ✅ 2026-09-23 |
 | [T10](tasks/T10-read-scope.md) | スコープ（§3-8）・撤退ライン（§12）を2人で通読。完了判定3問に回答し、public 化の時期を「今すぐ」に決定（→ [D-41](decisions.md#d-41)） | ✅ 2026-09-23 |
+| [T11](tasks/T11-decide-mask-method.md) | マスク生成方式を**アルファ方式**に決定（→ [D-43](decisions.md#d-43)）。EEVEE が Object Index パスに非対応で ID Mask が成立しないことを実機で確認（[EEVEE ノート](notes/T11-eevee-object-index.md)） | ✅ 2026-12-12 |
 
 
 ### 完了メモ（経緯）
 
 **各タスクで「何をやったか」の詳細です。** 以前はこのページのトップに「いまの状況」として置いていましたが、「次にやること」を見やすくするため下へ集約しました（記録自体は残します → [D-28](decisions.md#d-28)）。
+
+**2026-12-12**
+**[T11](tasks/T11-decide-mask-method.md) が完了しました**（2026-12-12）。松田・関口の2人で、マスク生成方式を**アルファ方式**（EEVEE で `film_transparent = True`、アルファを 0.5 で二値化。コンポジタは使わない）に決めました（[D-43](decisions.md#d-43)）。推す案だった ID Mask は EEVEE で Object Index パスが出ないため外しました（2026-10-08 の実機確認 → [EEVEE ノート](notes/T11-eevee-object-index.md)）。物体ごとのマスクが必要になったら、回転台の Holdout か、マスクだけ Cycles（案A）に切り替えます。[計画書 §16](plan.md#s16) の該当行は削除済み。**[T12](tasks/T12-prepare-blend.md) の Pass Index の手順は不要になりました。**
 
 **2026-09-23**
 **public 化の準備をしました**（[D-42](decisions.md#d-42)）。個人情報を含む `docs/internal/`・`blender_system/`・`Notice.md` を外し、ルートに公開用の `README.md` と `LICENSE`（MIT）を置きました。**対面でないときの連絡は、今後は GitHub の Issue で行います。**
