@@ -18,6 +18,7 @@
   <main class="page">
 <h1 id="t11--マスク生成方式を決める">T11 — マスク生成方式を決める<a class="hash" href="#t11--マスク生成方式を決める" aria-label="このセクションへのリンク">#</a></h1>
 <p><a href="../next.html">← 次にやること一覧に戻る</a></p>
+<blockquote><p><strong>✅ 2026-12-12 決定：アルファ方式（EEVEE・<code>film_transparent</code>・アルファを 0.5 で二値化）。</strong> 松田・関口の2人で合意。3つの質問への答えと、採用しなかった方式の理由は <a href="../decisions.html#d-43">D-43</a> にあります。</p></blockquote>
 <div class="table-wrap"><table class="md table--headless"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>ジャンル</td><td><strong>G2・G3</strong>（全員で決める）</td></tr><tr><td>目安時間</td><td>30分（松田の EEVEE 確認 15分 ＋ 対面で決める 15分）</td></tr><tr><td>前提</td><td><a href="T07-mask-options.html">T07</a> 完了（<code>docs/notes/mask-options.md</code> がある）。<strong>Blender が入っている端末（松田）</strong></td></tr><tr><td>作るもの</td><td><strong>決定記録 D-43（1件）</strong>。計画書 §16 の該当行の削除</td></tr><tr><td>出どころ</td><td><a href="../decisions.html#d-35">D-35</a>（「W02 中に2人で決める」）／ <a href="../decisions.html#d-20">D-20</a> ／ <a href="../notes/mask-options.html">mask-options.md</a> ／ <a href="../plan.html#s7-6">計画書 §7-6</a></td></tr></tbody></table></div>
 <hr>
 <h2 id="なぜやるのか">なぜやるのか<a class="hash" href="#なぜやるのか" aria-label="このセクションへのリンク">#</a></h2>
@@ -47,6 +48,7 @@ git switch -c docs/decide-mask</code></pre>
 <p><strong>決める分岐は次のとおり</strong>（結論は2人で出してください）：</p>
 <div class="table-wrap"><table class="md"><thead><tr><th>EEVEE の結果</th><th>選択肢</th></tr></thead><tbody><tr><td>二値 OK</td><td>ID Mask を EEVEE で使う案</td></tr><tr><td><strong>中間値あり・動かない（← 実測はこの行）</strong></td><td>①マスクだけ Cycles で出す ②アルファ方式（次点）に切り替える ③全部 Cycles にする（速度は要実測）</td></tr></tbody></table></div>
 <blockquote><p><strong>実測の結果は上表の「中間値あり・動かない」の行に確定</strong>（2026-10-08）。<a href="../notes/T11-eevee-object-index.html">T11-eevee-object-index.md</a> はこの3択を <strong>A（①＝ID Mask＋マスクだけ Cycles）/ B（②＝アルファ）/ C（③相当＝Cryptomatte）</strong> に整理し、<strong>A と B のどちらが有利かは <a href="T12-prepare-blend.html">T12</a> のシーン設計（被写体1つか／回転台・複数物体か）と連動する</strong>と分析している。質問1・2 は実測で答えが出ており（③速度の懸念も「マスクだけ Cycles なら40枚で+4分」で解消）、<strong>残る本当の論点は質問3（物体を分離できるか）</strong>。結論は2人で（D-43）。</p></blockquote>
+<blockquote><p><strong>→ 2026-12-12、② アルファ方式（B）に決定</strong>（<a href="../decisions.html#d-43">D-43</a>）。質問3 は「T12 のシーンは被写体1つなので和集合＝被写体」で答えた。</p></blockquote>
 <hr>
 <h2 id="ステップ4記録する">ステップ4：記録する<a class="hash" href="#ステップ4記録する" aria-label="このセクションへのリンク">#</a></h2>
 <p><strong>決めた内容は3か所に残します</strong>（<a href="../decisions.html#d-28">D-28</a>）。</p>

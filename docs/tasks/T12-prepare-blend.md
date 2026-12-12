@@ -57,7 +57,7 @@ mkdir -p data/synthetic_cup
 
 **3. 底面を Z=0、中心を XY の原点に置く**：`Object → Set Origin → Origin to Geometry` のあと、`Location` を `X=0, Y=0`、**底面が Z=0 に触れるよう `Z` を調整**（Dimensions の Z の半分）。**`Ctrl+A` → `Location`** で確定
 
-**4. Pass Index を1にする**：Properties → Object → **Relations → Pass Index = 1**（[T11](T11-decide-mask-method.md) で ID Mask 以外に決まったら飛ばす）
+**4. Pass Index を1にする**：Properties → Object → **Relations → Pass Index = 1**（**飛ばしてよい**：[T11](T11-decide-mask-method.md) でアルファ方式に決まったため Pass Index は使わない → [D-43](../decisions.md#d-43)）
 
 **5. 閉じたメッシュか確認**：Edit モード → `Select → Select All by Trait → Non Manifold`。**0件ならOK**（[model-candidates.md](../notes/model-candidates.md) で確認済みだが、加工後にもう一度）
 
@@ -90,7 +90,7 @@ for o in bpy.data.objects:
 & "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe" -b data\synthetic_cup\cup.blend -P tools\inspect_blend.py
 ```
 
-**期待する出力：被写体が1つ。`scale=(1.0, 1.0, 1.0)`、`loc` の X・Y が 0、`dim` の Z がおよそ 0.1、`pass_index=1`。**
+**期待する出力：被写体が1つ。`scale=(1.0, 1.0, 1.0)`、`loc` の X・Y が 0、`dim` の Z がおよそ 0.1。**（`pass_index` はアルファ方式では使わないので値は問わない）
 
 ---
 

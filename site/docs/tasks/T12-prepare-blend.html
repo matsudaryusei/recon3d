@@ -41,7 +41,7 @@
 <p><strong>1. 被写体を1つにする</strong>：床・背景・ライトなどの余計なオブジェクトを消す（ライトは T13 で置き直す）</p>
 <p><strong>2. スケールを実寸にする</strong>：<code>N</code> キーの <strong>Item</strong> タブで <strong>Dimensions</strong> を見る。<strong>マグカップなら高さ 0.1 m 前後</strong>が目安。ずれていたら <code>S</code> で拡縮し、<strong><code>Ctrl+A</code> → <code>Scale</code></strong> で確定する（<strong>確定しないと <code>scale</code> が 1 でないまま残り、<code>gt_mesh.ply</code> の座標が狂います</strong>）</p>
 <p><strong>3. 底面を Z=0、中心を XY の原点に置く</strong>：<code>Object → Set Origin → Origin to Geometry</code> のあと、<code>Location</code> を <code>X=0, Y=0</code>、<strong>底面が Z=0 に触れるよう <code>Z</code> を調整</strong>（Dimensions の Z の半分）。<strong><code>Ctrl+A</code> → <code>Location</code></strong> で確定</p>
-<p><strong>4. Pass Index を1にする</strong>：Properties → Object → <strong>Relations → Pass Index = 1</strong>（<a href="T11-decide-mask-method.html">T11</a> で ID Mask 以外に決まったら飛ばす）</p>
+<p><strong>4. Pass Index を1にする</strong>：Properties → Object → <strong>Relations → Pass Index = 1</strong>（<strong>飛ばしてよい</strong>：<a href="T11-decide-mask-method.html">T11</a> でアルファ方式に決まったため Pass Index は使わない → <a href="../decisions.html#d-43">D-43</a>）</p>
 <p><strong>5. 閉じたメッシュか確認</strong>：Edit モード → <code>Select → Select All by Trait → Non Manifold</code>。<strong>0件ならOK</strong>（<a href="../notes/model-candidates.html">model-candidates.md</a> で確認済みだが、加工後にもう一度）</p>
 <p><strong>6. 保存</strong>：<code>File → Save As</code> → <code>data/synthetic_cup/cup.blend</code></p>
 <hr>
@@ -62,7 +62,7 @@ for o in bpy.data.objects:
           "dim=", tuple(round(v, 4) for v in o.dimensions),
           "pass_index=", o.pass_index)</code></pre>
 <pre><code class="lang-powershell">&amp; "C:\Program Files\Blender Foundation\Blender 5.0\blender.exe" -b data\synthetic_cup\cup.blend -P tools\inspect_blend.py</code></pre>
-<p><strong>期待する出力：被写体が1つ。<code>scale=(1.0, 1.0, 1.0)</code>、<code>loc</code> の X・Y が 0、<code>dim</code> の Z がおよそ 0.1、<code>pass_index=1</code>。</strong></p>
+<p><strong>期待する出力：被写体が1つ。<code>scale=(1.0, 1.0, 1.0)</code>、<code>loc</code> の X・Y が 0、<code>dim</code> の Z がおよそ 0.1。</strong>（<code>pass_index</code> はアルファ方式では使わないので値は問わない）</p>
 <hr>
 <h2 id="ステップ5記録して-pr">ステップ5：記録して PR<a class="hash" href="#ステップ5記録して-pr" aria-label="このセクションへのリンク">#</a></h2>
 <ol><li><a href="../notes/model-candidates.html">model-candidates.md</a> の末尾に「<strong>採用結果</strong>」を足す：採用したモデル・ダウンロードした形式と解像度・Dimensions・<strong>単位（m）</strong>・加工した点（例：蓋は一体のまま）</li><li>PR：</li></ol>
